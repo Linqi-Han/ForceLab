@@ -1,0 +1,25 @@
+ForceLab
+Copyright (c) 2026 ForceLab Authors
+
+ForceLab's original code is licensed under the Apache License, Version 2.0
+(see LICENSE).
+
+This product includes software and assets developed by third parties, subject to
+their respective upstream licenses (see THIRD_PARTY_LICENSES.md for full texts):
+
+- ManiSkill (https://github.com/haosulab/ManiSkill)
+  - Simulation framework code: Apache-2.0 (see ManiSkill/LICENSE and ManiSkill/LICENSE-3RD-PARTY)
+  - Bundled ManiSkill assets: CC BY-NC 4.0 (Non-Commercial; see ManiSkill/README.md)
+
+- NVIDIA Isaac-GR00T (https://github.com/NVIDIA/Isaac-GR00T)
+  - Codebase: Apache-2.0 (see Isaac-GR00T/LICENSE and Isaac-GR00T/ATTRIBUTIONS.md)
+  - Modified NVIDIA source files carry in-file Apache-2.0 Section 4(b) modification notices.
+  - Pretrained GR00T N1.7 weights (not bundled): NVIDIA Open Model License.
+
+- Diffusion Policy (https://github.com/real-stanford/diffusion_policy)
+  - Copyright (c) 2023 Columbia Artificial Intelligence and Robotics Lab (Cheng Chi et al.)
+  - License: MIT (see THIRD_PARTY_LICENSES.md)
+
+- maskrcnn-benchmark (https://github.com/facebookresearch/maskrcnn-benchmark)
+  - Copyright (c) Facebook, Inc. and its affiliates. All Rights Reserved.
+  - License: MIT (see THIRD_PARTY_LICENSES.md)

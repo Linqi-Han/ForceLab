@@ -1,0 +1,195 @@
+{
+  "policy_family": "Diffusion Policy",
+  "shared_protocol": {
+    "obs_horizon": 2,
+    "batch_size": 256,
+    "lr": 0.0001,
+    "total_iters": 100000,
+    "visual_feature_dim": 256,
+    "seed": 1,
+    "eval_seeds": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "episodes_per_seed": 20
+  },
+  "architectures": {
+    "no_force": {
+      "force_design": "no_force"
+    },
+    "mlp_encoding": {
+      "force_design": "mlp_encoding",
+      "force_time_mode": "multi"
+    },
+    "temporal_encoding": {
+      "force_design": "temporal_encoding",
+      "force_time_mode": "multi"
+    },
+    "contact_gating": {
+      "force_design": "contact_gating",
+      "force_time_mode": "multi"
+    },
+    "single_step_moe": {
+      "force_design": "moe_fusion",
+      "force_time_mode": "single",
+      "force_window": 1,
+      "moe_fusion_token_dim": 256,
+      "moe_routing": "top-1"
+    },
+    "multi_step_moe": {
+      "force_design": "moe_fusion",
+      "force_time_mode": "multi",
+      "moe_fusion_token_dim": 256,
+      "moe_routing": "top-1"
+    }
+  },
+  "tasks": {
+    "can_uprighting": {
+      "env_id": "CanUprighting",
+      "pred_horizon": 16,
+      "act_horizon": 2,
+      "max_episode_steps": 420,
+      "num_eval_envs": 10,
+      "force_window": 8,
+      "force_hidden_dim": 256,
+      "force_token_dim": 256,
+      "force_attn_heads": 4,
+      "force_num_experts": 2,
+      "force_norm_clip": 8.0,
+      "force_dropout": 0.02,
+      "force_h5_input": "policy",
+      "use_recovery_sample_weight": true,
+      "contact_aux_loss_weight": 0.025
+    },
+    "occluded_grasping": {
+      "env_id": "OccludedGrasping",
+      "pred_horizon": 8,
+      "act_horizon": 1,
+      "max_episode_steps": 400,
+      "num_eval_envs": 10,
+      "force_window": 6,
+      "force_hidden_dim": 256,
+      "force_token_dim": 256,
+      "force_attn_heads": 4,
+      "force_num_experts": 4,
+      "force_norm_clip": 5.0,
+      "force_dropout": 0.0,
+      "force_h5_input": "policy",
+      "use_recovery_sample_weight": true,
+      "contact_aux_loss_weight": 0.01,
+      "force_aug_noise_std": 0.01,
+      "force_aug_bias_std": 0.02,
+      "force_aug_scale_min": 0.98,
+      "force_aug_scale_max": 1.02
+    },
+    "stamping": {
+      "env_id": "Stamping",
+      "pred_horizon": 16,
+      "act_horizon": 4,
+      "max_episode_steps": 240,
+      "num_eval_envs": 10,
+      "force_window": 8,
+      "force_hidden_dim": 512,
+      "force_token_dim": 256,
+      "force_attn_heads": 8,
+      "force_num_experts": 6,
+      "force_norm_clip": 3.0,
+      "force_dropout": 0.05,
+      "force_h5_input": "policy",
+      "use_recovery_sample_weight": true,
+      "contact_aux_loss_weight": 0.05
+    },
+    "weight_sorting": {
+      "env_id": "WeightSorting",
+      "pred_horizon": 16,
+      "act_horizon": 8,
+      "max_episode_steps": 340,
+      "num_eval_envs": 1,
+      "force_window": 1,
+      "force_hidden_dim": 512,
+      "force_token_dim": 256,
+      "force_attn_heads": 8,
+      "force_num_experts": 4,
+      "force_norm_clip": 2.0,
+      "force_dropout": 0.0,
+      "force_h5_input": "policy",
+      "use_recovery_sample_weight": false,
+      "contact_aux_loss_weight": 0.01
+    },
+    "cylindrical_peg_insertion": {
+      "env_id": "CylindricalPegInsertion",
+      "pred_horizon": 8,
+      "act_horizon": 1,
+      "max_episode_steps": 240,
+      "num_eval_envs": 10,
+      "force_window": 1,
+      "force_hidden_dim": 128,
+      "force_token_dim": 256,
+      "force_attn_heads": 2,
+      "force_num_experts": 2,
+      "force_norm_clip": 4.0,
+      "force_dropout": 0.0,
+      "force_h5_input": "policy",
+      "use_recovery_sample_weight": false,
+      "contact_aux_loss_weight": 0.02
+    },
+    "usb_insertion": {
+      "env_id": "USBInsertion",
+      "pred_horizon": 8,
+      "act_horizon": 1,
+      "max_episode_steps": 320,
+      "num_eval_envs": 10,
+      "force_window": 6,
+      "force_hidden_dim": 256,
+      "force_token_dim": 256,
+      "force_attn_heads": 4,
+      "force_num_experts": 2,
+      "force_norm_clip": 4.0,
+      "force_dropout": 0.0,
+      "force_h5_input": "policy",
+      "use_recovery_sample_weight": false,
+      "contact_aux_loss_weight": 0.01
+    },
+    "planar_erasing": {
+      "env_id": "PlanarErasing",
+      "pred_horizon": 8,
+      "act_horizon": 4,
+      "max_episode_steps": 300,
+      "num_eval_envs": 10,
+      "force_window": 24,
+      "force_hidden_dim": 512,
+      "force_token_dim": 256,
+      "force_attn_heads": 2,
+      "force_num_experts": 4,
+      "force_norm_clip": 5.0,
+      "force_dropout": 0.0,
+      "force_h5_input": "policy",
+      "use_recovery_sample_weight": false,
+      "contact_aux_loss_weight": 0.01
+    },
+    "curved_surface_erasing": {
+      "env_id": "CurvedSurfaceErasing",
+      "pred_horizon": 8,
+      "act_horizon": 4,
+      "max_episode_steps": 300,
+      "num_eval_envs": 10,
+      "force_window": 4,
+      "force_hidden_dim": 384,
+      "force_token_dim": 256,
+      "force_attn_heads": 4,
+      "force_num_experts": 4,
+      "force_norm_clip": 6.0,
+      "force_dropout": 0.02,
+      "force_h5_input": "policy",
+      "use_recovery_sample_weight": true,
+      "contact_aux_loss_weight": 0.01,
+      "force_aug_noise_std": 0.005,
+      "force_aug_bias_std": 0.0,
+      "force_aug_scale_min": 0.98,
+      "force_aug_scale_max": 1.02
+    }
+  }
+}

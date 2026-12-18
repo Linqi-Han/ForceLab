@@ -1,0 +1,137 @@
+{
+  "policy_family": "GR00T N1.7",
+  "shared_protocol": {
+    "base_model": "GR00T-N1.7",
+    "observation_history_length": 2,
+    "action_horizon": 10,
+    "global_batch_size": 32,
+    "learning_rate": 0.0001,
+    "max_steps": 30000,
+    "save_steps": 30000,
+    "use_action_lora": true,
+    "action_lora_rank": 16,
+    "action_lora_alpha": 32,
+    "num_inference_timesteps": 4,
+    "eval_seeds": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "episodes_per_seed": 20
+  },
+  "architectures": {
+    "no_force": {
+      "use_force_tokens": false
+    },
+    "multi_step_moe": {
+      "use_force_tokens": true,
+      "force_encoder_type": "transformer",
+      "force_fusion_architecture": "moe",
+      "force_moe_routing": "top-1",
+      "force_history_stride": 1,
+      "force_num_tokens": 1
+    }
+  },
+  "tasks": {
+    "can_uprighting": {
+      "env_id": "CanUprighting",
+      "execution_horizon": 5,
+      "max_episode_steps": 420,
+      "recommended_num_envs": 20,
+      "force_history_length": 16,
+      "force_latent_dim": 128,
+      "force_moe_num_experts": 4,
+      "force_moe_attention_heads": 4,
+      "force_moe_fusion_width": 256,
+      "force_moe_expert_hidden_dim": 256
+    },
+    "occluded_grasping": {
+      "env_id": "OccludedGrasping",
+      "execution_horizon": 2,
+      "max_episode_steps": 400,
+      "recommended_num_envs": 10,
+      "force_history_length": 32,
+      "force_latent_dim": 256,
+      "force_moe_num_experts": 4,
+      "force_moe_attention_heads": 4,
+      "force_moe_fusion_width": 256,
+      "force_moe_expert_hidden_dim": 256,
+      "use_action_loss_mask": true,
+      "use_recovery_sample_weight": true
+    },
+    "stamping": {
+      "env_id": "Stamping",
+      "execution_horizon": 10,
+      "max_episode_steps": 240,
+      "recommended_num_envs": 20,
+      "force_history_length": 16,
+      "force_latent_dim": 128,
+      "force_moe_num_experts": 4,
+      "force_moe_attention_heads": 4,
+      "force_moe_fusion_width": 256,
+      "force_moe_expert_hidden_dim": 256
+    },
+    "weight_sorting": {
+      "env_id": "WeightSorting",
+      "execution_horizon": 5,
+      "max_episode_steps": 340,
+      "recommended_num_envs": 1,
+      "force_history_length": 80,
+      "force_latent_dim": 128,
+      "force_moe_num_experts": 2,
+      "force_moe_attention_heads": 4,
+      "force_moe_fusion_width": 256,
+      "force_moe_expert_hidden_dim": 512
+    },
+    "cylindrical_peg_insertion": {
+      "env_id": "CylindricalPegInsertion",
+      "execution_horizon": 2,
+      "max_episode_steps": 240,
+      "recommended_num_envs": 20,
+      "force_history_length": 32,
+      "force_latent_dim": 256,
+      "force_moe_num_experts": 8,
+      "force_moe_attention_heads": 8,
+      "force_moe_fusion_width": 256,
+      "force_moe_expert_hidden_dim": 512
+    },
+    "usb_insertion": {
+      "env_id": "USBInsertion",
+      "execution_horizon": 1,
+      "max_episode_steps": 320,
+      "recommended_num_envs": 20,
+      "force_history_length": 96,
+      "force_latent_dim": 256,
+      "force_moe_num_experts": 4,
+      "force_moe_attention_heads": 4,
+      "force_moe_fusion_width": 256,
+      "force_moe_expert_hidden_dim": 256
+    },
+    "planar_erasing": {
+      "env_id": "PlanarErasing",
+      "execution_horizon": 1,
+      "max_episode_steps": 300,
+      "recommended_num_envs": 20,
+      "force_history_length": 8,
+      "force_latent_dim": 256,
+      "force_moe_num_experts": 4,
+      "force_moe_attention_heads": 4,
+      "force_moe_fusion_width": 384,
+      "force_moe_expert_hidden_dim": 768
+    },
+    "curved_surface_erasing": {
+      "env_id": "CurvedSurfaceErasing",
+      "execution_horizon": 1,
+      "max_episode_steps": 300,
+      "recommended_num_envs": 20,
+      "force_history_length": 12,
+      "force_latent_dim": 384,
+      "force_moe_num_experts": 6,
+      "force_moe_attention_heads": 4,
+      "force_moe_fusion_width": 256,
+      "force_moe_expert_hidden_dim": 256
+    }
+  }
+}

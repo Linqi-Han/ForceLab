@@ -1,0 +1,39 @@
+# Python bytecode & caches
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# Datasets, trajectories & videos
+*.h5
+*.hdf5
+*.parquet
+*.mp4
+*.npz
+
+# Model checkpoints & weights
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+
+# Experiment logs & outputs
+runs/
+outputs/
+checkpoints/
+datasets/
+eval_results/
+wandb/
+*.log
+
+# Environments & OS/IDE files
+.venv/
+venv/
+.venvs/
+.DS_Store
+.idea/
+.vscode/
+.env
+.env.*
